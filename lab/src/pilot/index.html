@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>المعمل الافتراضي — تجربة نموّ الخميرة | العلوم ٦</title>
+<style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#111;font-family:Tajawal,system-ui,sans-serif;color:#eef3f5}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
+:root{--ac:#14a89a;--ac2:#0d7c72;--glass:rgba(16,24,30,.74);--line:rgba(255,255,255,.12)}
+.gl{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#top{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;left:10px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;z-index:5}
+#top .t{flex:1;min-width:0}
+#top .t b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .t small{font-size:12px;opacity:.75}
+.ib{border:0;background:rgba(255,255,255,.1);color:#fff;font:700 13px Tajawal;padding:8px 10px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.ib:hover{background:rgba(255,255,255,.2)}
+#progW{position:absolute;bottom:0;right:14px;left:14px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+#prog{height:100%;width:0;background:linear-gradient(90deg,#4fe3c9,var(--ac));transition:width .8s}
+#panel{position:fixed;right:14px;bottom:14px;width:380px;max-height:calc(100% - 100px);overflow:auto;padding:16px 18px 18px;border-radius:20px;z-index:5}
+#sNum{font-size:12px;font-weight:700;color:#7ff0dc;letter-spacing:.3px}
+#sTitle{font-size:21px;font-weight:800;margin:4px 0 6px}
+#sText{font-size:15.5px;line-height:1.75;opacity:.95}
+#sText p{margin-top:8px}
+#sTip{margin-top:10px;font-size:13.5px;line-height:1.6;background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.35);color:#ffd889;padding:8px 10px;border-radius:12px}
+#go{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font:800 16px Tajawal;color:#fff;background:linear-gradient(135deg,#19c2ae,var(--ac2));cursor:pointer;box-shadow:0 6px 18px rgba(20,168,154,.35)}
+#go:disabled{opacity:.45;cursor:default}
+.qp{margin-top:12px;font-weight:800;font-size:15.5px;line-height:1.6;color:#bff6ec}
+.opt{display:block;width:100%;text-align:right;margin-top:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:600 14.5px Tajawal;padding:11px 12px;border-radius:12px;cursor:pointer;line-height:1.5}
+.opt:hover{background:rgba(255,255,255,.12)}
+.opt.ok{background:rgba(46,204,113,.25);border-color:#2ecc71}
+.opt.no{background:rgba(231,76,60,.2);border-color:#e74c3c;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.ex{margin-top:10px;font-size:14px;line-height:1.7}
+.ex b{color:#7ff0dc}
+.nx{display:block;margin-top:10px;width:100%;border:0;border-radius:12px;padding:11px;font:800 15px Tajawal;background:var(--ac);color:#fff;cursor:pointer}
+.hyp{padding:10px 12px;border-radius:12px;font-weight:700;margin:6px 0}
+.hyp.y{background:rgba(46,204,113,.18);border:1px solid rgba(46,204,113,.5)}
+.hyp.n{background:rgba(255,176,32,.15);border:1px solid rgba(255,176,32,.45)}
+.more{background:rgba(255,255,255,.06);padding:10px;border-radius:12px}
+#hint{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s}
+#hint.on{opacity:1}
+#hint .in{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;animation:bob 1.4s ease-in-out infinite}
+#hint span{background:#fff;color:#0b4f48;font:800 13px Tajawal;padding:6px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#hint i{width:0;height:0;border:8px solid transparent;border-top-color:#fff;margin-top:-1px}
+@keyframes bob{50%{margin-top:-8px}}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(5,10,14,.55);padding:16px}
+.modal.on{display:flex}
+.card{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:22px;padding:22px}
+#intro .card h1{font-size:23px;font-weight:800;line-height:1.5}
+#intro .sub{opacity:.75;font-size:13.5px;margin:4px 0 14px}
+.mats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.mats span{background:rgba(255,255,255,.08);border:1px solid var(--line);padding:5px 10px;border-radius:20px;font-size:13px}
+.lbl{font-weight:800;color:#7ff0dc;font-size:14px;margin-top:10px}
+.hq{font-size:15px;line-height:1.7;margin:6px 0}
+.hb{display:flex;gap:8px}
+.hb button{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:700 15px Tajawal;padding:12px;border-radius:14px;cursor:pointer}
+.hb button.sel{background:rgba(20,168,154,.3);border-color:#3fe0c9}
+#start{margin-top:16px;width:100%;border:0;border-radius:14px;padding:14px;font:800 17px Tajawal;color:#fff;background:linear-gradient(135deg,#19c2ae,var(--ac2));cursor:pointer}
+#start:disabled{opacity:.4}
+.safe{margin-top:12px;font-size:13px;color:#ffd889;line-height:1.6}
+#micro .card{width:min(620px,100%);text-align:center}
+#microCv{width:min(78vw,52vh,440px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px #0b0b0c,0 0 0 13px #2a2c2f,0 20px 50px rgba(0,0,0,.6);margin:12px auto 10px;display:block;background:#000}
+#microLbl{font-weight:700;font-size:14.5px;color:#bff6ec}
+.seg{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:700 14px Tajawal;padding:9px 14px;border-radius:12px;cursor:pointer}
+.seg button.sel{background:rgba(20,168,154,.35);border-color:#3fe0c9}
+.fr{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px;font-size:13.5px}
+.fr input{width:200px;accent-color:#19c2ae}
+#microClose{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font:800 16px Tajawal;color:#fff;background:linear-gradient(135deg,#19c2ae,var(--ac2));cursor:pointer}
+#microClose:disabled{opacity:.5}
+#note table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+#note th,#note td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right;vertical-align:top;line-height:1.6}
+#note th{color:#9ff3e4;width:42%;font-weight:700}
+#noteX{margin-top:14px;width:100%;border:0;border-radius:12px;padding:12px;font:800 15px Tajawal;background:var(--ac);color:#fff;cursor:pointer}
+#ff{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:6;padding:10px 16px;border-radius:16px;display:none;align-items:center;gap:12px;font-weight:800}
+#ff.on{display:flex}
+#ff .bar{width:160px;height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+#ffBar{height:100%;width:0;background:#ff8a4d}
+#credit{position:fixed;left:12px;bottom:10px;font-size:12px;opacity:.75;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.6);color:#fff}
+#loading{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#18343a,#0b1316);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+#loading.off{opacity:0;pointer-events:none}
+#loading .sp{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#3fe0c9;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (max-width:760px),(orientation:portrait){
+  #panel{right:8px;left:8px;bottom:8px;width:auto;max-height:46%;padding:13px 14px 14px;border-radius:18px}
+  #sTitle{font-size:18px}#sText{font-size:14.5px}
+  #top{right:8px;left:8px;padding:7px 9px;gap:5px}
+  #top .t b{font-size:13.5px}#top .t small{font-size:11px}
+  .ib{padding:7px 8px;font-size:12px}
+  .hide-m{display:none}
+  #credit{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 58px);left:12px}
+  #ff{top:auto;bottom:calc(46% + 20px)}
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading"><div class="sp"></div><div>جارٍ تجهيزُ المعمل…</div></div>
+
+<div id="top" class="gl">
+  <div class="t"><b>المعمل الافتراضي — نموّ الخميرة</b><small>العلوم · الصف السادس · ص ٩٣</small></div>
+  <button class="ib hide-m" id="bView" title="إعادة الزاوية">🎯 الزاوية</button>
+  <button class="ib" id="bNote" title="دفتر الملاحظات">📓</button>
+  <button class="ib" id="bSound">🔊</button>
+  <button class="ib hide-m" id="bQ">جودة عالية</button>
+  <button class="ib" id="bReset" title="إعادة التجربة">↺</button>
+  <div id="progW"><div id="prog"></div></div>
+</div>
+
+<div id="panel" class="gl">
+  <div id="sNum"></div>
+  <div id="sTitle">مرحبًا بك في المعمل</div>
+  <div id="sText">اسحبْ بإصبعك لتدويرِ المشهد، وقرّبْ بإصبعين.</div>
+  <div id="sTip" style="display:none"></div>
+  <div id="sQ"></div>
+  <button id="go" style="display:none"></button>
+</div>
+
+<div id="hint"><div class="in"><span></span><i></i></div></div>
+<div id="ff" class="gl">⏩ <span>تسريعُ الزمن</span><div class="bar"><div id="ffBar"></div></div><span id="ffTime">٠ د</span></div>
+<div id="credit">تصميم: أ. فهد الشيخي</div>
+
+<div id="intro" class="modal on"><div class="card gl">
+  <div class="lbl">أستكشفُ — نشاطٌ استقصائيّ</div>
+  <h1>ما درجاتُ الحرارةِ التي تحفّزُ نموَّ الخميرة؟</h1>
+  <div class="sub">العلوم · الصف السادس · الفصل الدراسي الأول · ص ٩٣</div>
+  <div class="lbl">أحتاجُ إلى:</div>
+  <div class="mats"><span>كأسانِ زجاجيّتان</span><span>ماءٌ دافئ ٤٥°س</span><span>سكّر ٤ جم</span><span>خميرةٌ جافّة</span><span>عدسةٌ مكبّرة</span><span>ماءُ ثلج</span><span>مقياسُ حرارة</span><span>ميزان</span><span>قطّارة</span><span>مجهرٌ مركّب</span></div>
+  <div class="lbl">أكوّنُ فرضيّة:</div>
+  <div class="hq">«إذا نمتِ الخميرةُ في ماءٍ دافئٍ وماءٍ باردٍ فإنّ أفضلَ نموٍّ للخميرةِ يكونُ في …»</div>
+  <div class="hb"><button data-h="warm">الماءِ الدافئ</button><button data-h="cold">الماءِ البارد</button></div>
+  <div class="safe">⚠️ أتعاملُ مع الأدواتِ الزجاجيّةِ بحذر، ولا أتذوّقُ الموادَّ في المختبر.</div>
+  <button id="start" disabled>ابدأ التجربة</button>
+</div></div>
+
+<div id="micro" class="modal"><div class="card gl">
+  <div class="lbl">أنظرُ عبرَ العدسةِ العينيّة</div>
+  <canvas id="microCv" width="720" height="720"></canvas>
+  <div id="microLbl"></div>
+  <div class="seg"><button data-s="warm">عيّنة الكأس الدافئة</button><button data-s="cold">عيّنة الكأس الباردة</button></div>
+  <div class="seg"><button data-m="10">قوّة التكبير الصغرى ١٠×</button><button data-m="40">قوّة التكبير الكبرى ٤٠×</button></div>
+  <div class="fr"><span>الضبط الدقيق 🔍</span><input id="focus" type="range" min="0" max="100" value="35"></div>
+  <button id="microClose" disabled></button>
+</div></div>
+
+<div id="note" class="modal"><div class="card gl">
+  <div class="lbl">📓 دفترُ الملاحظات</div>
+  <table><tbody id="noteBody"></tbody></table>
+  <button id="noteX">إغلاق</button>
+</div></div>
+
+<script>/*APP*/</script>
+</body>
+</html>
