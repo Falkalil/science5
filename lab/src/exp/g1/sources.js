@@ -1,0 +1,36 @@
+// ===== أيُّ الأشياءِ مصدرُه النباتات، وأيُّها مصدرُه الحيوانات؟ — العلوم · الصف الأول · ص ٨٩ =====
+import { startLab, THREE, V3, R, scene, objs, carry, moveTo, tween, wait, camTo, sfx, addNote, blob, makeCard, makePencil, makeSheet, canvasTex, noise, shadowAll, lumpGeo, AR } from '../../engine/ui.js';
+const wood = () => canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#b07a44'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(90,50,20,.35)'; for (let i = 0; i < 30; i++) { c.beginPath(); c.moveTo(0, i * 9 + R(0, 5)); c.bezierCurveTo(w / 3, i * 9 + R(-6, 6), w * 2 / 3, i * 9 + R(-6, 6), w, i * 9); c.stroke(); } });
+let items = [], notes = [], pad, list;
+function build3() {
+  const chair = new THREE.Group(); const wm = new THREE.MeshStandardMaterial({ map: wood(), roughness: 0.6 }); const seat = new THREE.Mesh(new THREE.BoxGeometry(7, 0.6, 7), wm); seat.position.y = 6; chair.add(seat); [[-3, -3], [3, -3], [-3, 3], [3, 3]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.6, 6, 0.6), wm); l.position.set(x, 3, z); chair.add(l); }); const back = new THREE.Mesh(new THREE.BoxGeometry(7, 6, 0.5), wm); back.position.set(0, 9, -3.2); chair.add(back);
+  const paper = makeSheet(6, 8, (x, w, h) => { x.fillStyle = '#9ab'; for (let i = 1; i < 12; i++) x.fillRect(40, i * h / 12, w - 80, 3); }); paper.rotation.x = -Math.PI / 2; const pg = new THREE.Group(); paper.position.y = 0.05; pg.add(paper);
+  const pencil = new THREE.Group(); const pc = makePencil(0xf2c230, 10); pc.rotation.set(0, 0.3, Math.PI / 2); pc.position.y = 0.5; pencil.add(pc);
+  const cotton = new THREE.Group(); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(lumpGeo(1.2, 0.25, i + 30, 20), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 })); b.position.set(R(-1.5, 1.5), 1, R(-1.5, 1.5)); cotton.add(b); }
+  const bag = new THREE.Group(); const lm = new THREE.MeshPhysicalMaterial({ color: 0x6b3a1e, roughness: 0.45, clearcoat: 0.4, map: canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#7b4426'; c.fillRect(0, 0, w, h); noise(c, w, h, 3000, '#3a1a08', 0.05, 0.25, 1, 2); }) }); const bb = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 2.4), lm); bb.position.y = 2.5; bag.add(bb); const hd = new THREE.Mesh(new THREE.TorusGeometry(2, 0.25, 8, 24, Math.PI), lm); hd.position.y = 5; bag.add(hd);
+  const wool = new THREE.Group(); const ws = new THREE.Mesh(new THREE.SphereGeometry(2, 32, 20), new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 1, map: canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#c0392b'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 3; for (let i = 0; i < 40; i++) { c.beginPath(); c.moveTo(0, R(0, h)); c.bezierCurveTo(w / 3, R(0, h), w * 2 / 3, R(0, h), w, R(0, h)); c.stroke(); } }) })); ws.position.y = 2; wool.add(ws); const nd = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 6, 8), new THREE.MeshStandardMaterial({ color: 0x999999, metalness: 0.8 })); nd.position.set(0.5, 3, 0); nd.rotation.z = 0.5; wool.add(nd);
+  return [['كرسيٌّ خشبيّ', chair, 'نبات', [-18, 0, -6]], ['ورق', pg, 'نبات', [-6, 0, -8]], ['قلمٌ خشبيّ', pencil, 'نبات', [4, 0, -8]], ['قطن', cotton, 'نبات', [14, 0, -8]], ['حقيبةٌ جلديّة', bag, 'حيوان', [-8, 0, 6]], ['ملابسُ صوفيّة', wool, 'حيوان', [6, 0, 6]]];
+}
+startLab({
+  short: 'مصادر الأشياء', title: 'أيُّ الأشياءِ مصدرُه النباتات، وأيُّها مصدرُه الحيوانات؟', page: 89, grade: 'الأول',
+  materials: ['ورقُ ملاحظاتٍ لاصق', 'أقلامُ تلوين'], safety: 'أتحرّكُ في الصفِّ بهدوءٍ وأعيدُ الأشياءَ إلى أماكنِها.',
+  hyp: { lead: 'أصنّفُ أشياءَ صفّي حسبَ مصدرِها.', q: 'أتوقّعُ أنّ الكرسيَّ الخشبيَّ مصدرُه …', opts: [{ k: 'p', t: 'النباتات' }, { k: 'a', t: 'الحيوانات' }], good: 'p' },
+  overview: [[0, 30, 34], [0, 2, -1]],
+  build() { items = build3(); items.forEach(([n, o, s, p]) => { o.position.set(...p); shadowAll(o); scene.add(o); blob(o, 5, 0.4, false); });
+    pad = new THREE.Group(); scene.add(pad); pad.position.set(22, 0, 14);
+    list = makeSheet(18, 12, null); list.rotation.x = -Math.PI / 2; list.position.set(-20, 0.05, 18); scene.add(list); },
+  steps: [
+    { title: 'أكتبُ على ورقِ الملاحظات', hint: 'ورق الملاحظات', target: () => pad, cam: [[20, 18, 28], [22, 0, 14]], text: 'أكتبُ كلمةَ «نبات» على مجموعةٍ من ورقِ الملاحظاتِ اللاصق، وكلمةَ «حيوان» على مجموعةٍ أخرى.',
+      async run() { for (let i = 0; i < 6; i++) { const pl = i < 4; const n = makeCard({ w: 3.4, h: 3.4, t: 0.04, text: pl ? 'نبات' : 'حيوان', font: 120, color: pl ? '#b9f6ca' : '#ffe082' }); n.rotation.x = -Math.PI / 2; n.position.set(pl ? -2.2 : 2.2, 0.1 + (pl ? i : i - 4) * 0.05, 0); pad.add(n); notes.push(n); n.visible = false; await wait(200); n.visible = true; sfx('foil', 0.3); } } },
+    { title: 'أصنّف', hint: 'أشياء الصف', target: () => items[0][1], cam: [[0, 30, 34], [0, 2, -1]], text: 'أحدّدُ في صفّي الأشياءَ التي مصدرُها النباتات، والتي مصدرُها الحيوانات.', async run() { for (const [, o] of items) { await moveTo(o, [o.position.x, 1, o.position.z], 180); await moveTo(o, [o.position.x, 0, o.position.z], 180); } },
+      q: [{ p: 'الورقُ والقطنُ والقلمُ الخشبيّ، مصدرُها …', o: ['النباتات', 'الحيوانات'], a: 0, ex: 'الطاولةُ والكرسيُّ الخشبيّ، والورق، والقلمُ الخشبيّ، والقطن، مصدرُها النباتات.' }, { p: 'الحقيبةُ الجلديّةُ والملابسُ الصوفيّة، مصدرُها …', o: ['الحيوانات', 'النباتات'], a: 0, ex: 'الجلدُ والصوفُ نحصلُ عليهما من الحيوانات.' }] },
+    { title: 'ألصقُ الورقةَ المناسبة', hint: 'ورق الملاحظات', target: () => pad, cam: [[0, 30, 34], [0, 2, -1]], text: 'ألصقُ الورقةَ المناسبةَ على كلِّ شيء.',
+      async run() { let ip = 0, ia = 4; for (const [n, o, s] of items) { const note = notes[s === 'نبات' ? ip++ : ia++]; const wp = note.getWorldPosition(V3(0, 0, 0)); scene.attach(note); const box = new THREE.Box3().setFromObject(o); await carry(note, [o.position.x, box.max.y + 0.2, o.position.z + 1], [-Math.PI / 2, 0, R(-0.2, 0.2)], { h: 3, ms: 600 }); sfx('tap', 0.5); } } },
+    { title: 'أعملُ قائمتين', hint: 'الورقة', target: () => list, cam: [[-18, 24, 28], [-20, 0, 18]], text: 'أتواصل: أعملُ قائمتين: للأشياءِ التي مصدرُها النباتات، وللتي مصدرُها الحيوانات.',
+      async run() { sfx('foil', 1.5); list.userData.redraw((x, w, h) => { x.textAlign = 'center'; x.font = `800 ${h * 0.08}px Tajawal`; x.fillStyle = '#2e7d32'; x.fillText('مصدرُها النباتات', w * 0.75, h * 0.12); x.fillStyle = '#b26a00'; x.fillText('مصدرُها الحيوانات', w * 0.25, h * 0.12); x.fillStyle = '#123'; x.fillRect(w / 2 - 2, h * 0.05, 4, h * 0.9); x.font = `700 ${h * 0.065}px Tajawal`;
+          items.filter((i) => i[2] === 'نبات').forEach((i, k) => x.fillText(i[0], w * 0.75, h * (0.3 + k * 0.15))); items.filter((i) => i[2] === 'حيوان').forEach((i, k) => x.fillText(i[0], w * 0.25, h * (0.3 + k * 0.15))); });
+        addNote('مصدرها النباتات', items.filter((i) => i[2] === 'نبات').map((i) => i[0]).join('، ')); addNote('مصدرها الحيوانات', items.filter((i) => i[2] === 'حيوان').map((i) => i[0]).join('، ')); } }
+  ],
+  concl: '<p><b>أستنتج:</b> نحصلُ على أشياءَ كثيرةٍ من النباتات، مثلَ الطاولةِ والكرسيِّ الخشبيّ والورقِ والقلمِ الخشبيّ والقطن، ونحصلُ على أشياءَ أخرى من الحيوانات، مثلَ الحقيبةِ الجلديّةِ والملابسِ الصوفيّة.</p>',
+  more: 'أستقصي: أختارُ شيئًا من صفّي أو من بيتي، ثم أضعُ خطّةً لمعرفةِ المصدرِ الذي صُنعَ منه هذا الشيء.'
+});

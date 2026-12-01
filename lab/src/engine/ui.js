@@ -4,6 +4,7 @@ import { renderer, scene, camera, controls, initRenderer, buildRoom, quality, ap
 export * from './core.js';
 export * from './props.js';
 export * from './bio.js';
+export * from './kids.js';
 export { THREE };
 
 export const $ = (s) => document.querySelector(s);
