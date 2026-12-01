@@ -230,7 +230,7 @@ function fillIntro(c) {
   const mats = c.materials.map((m) => typeof m === 'string' ? { t: m } : { ...m });
   if (BOOK && CR.items && CR.items.length === mats.length) mats.forEach((m, i) => { if (!m.crop) m.crop = CR.items[i]; });
   c.materials = mats;
-  const grp = BOOK && CR.group && !mats.some((m) => m.crop) ? `<canvas id="grpCv" class="grp" width="560" height="300"></canvas>` : '';
+  const grp = BOOK && CR.group && !mats.some((m) => m.crop) ? `<div class="grpw"><canvas id="grpCv" class="grp" width="560" height="300"></canvas></div>` : '';
   $('#iMats').innerHTML = grp + c.materials.map((m, i) => { const o = m; return o.crop && BOOK ? `<span class="card-m"><canvas data-i="${i}" width="160" height="120"></canvas><b>${o.t}</b></span>` : `<span>${o.t}</span>`; }).join('');
   if (BOOK) {
     const img = new Image(); img.onload = () => document.querySelectorAll('#iMats canvas').forEach((cv) => {

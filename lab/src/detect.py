@@ -40,7 +40,7 @@ def crops_for(g,p):
     except Exception: return {}
     if not box or not c: return {}
     if g>=5: return {'group': c[0]}
-    return {'items': c}
+    return {'items': c, 'group': box}
 if __name__=='__main__':
     sheets=[]
     for gp in sys.argv[1:]:
