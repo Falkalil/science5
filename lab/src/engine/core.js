@@ -66,7 +66,6 @@ export function noise(ctx, w, h, n, col, a0, a1, s0 = 1, s1 = 2) {
   ctx.globalAlpha = 1;
 }
 
-// زجاج واقعي: شفافية تعتمد على زاوية النظر (فرينل) + انعكاسات
 export function glassMaterial(tint = 0x000000, base = 0.05) {
   const m = new THREE.MeshPhysicalMaterial({
     color: tint, metalness: 0, roughness: 0.03, transparent: true, side: THREE.DoubleSide,
@@ -106,7 +105,6 @@ export function buildRoom() {
   const benchMat = new THREE.MeshPhysicalMaterial({ map: top, roughnessMap: rough, roughness: 0.55, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.12, envMapIntensity: 0.8 });
   const bench = new THREE.Mesh(new RoundedBoxGeometry(190, 4, 86, 3, 0.8), benchMat);
   bench.position.set(-5, -2, 2); bench.receiveShadow = true; scene.add(bench);
-  // خزائن
   const cab = new THREE.MeshStandardMaterial({ color: 0xe4e1da, roughness: 0.6 });
   const cabinet = new THREE.Mesh(new THREE.BoxGeometry(186, 80, 76), cab); cabinet.position.set(-5, -44, 0); scene.add(cabinet);
   for (let i = 0; i < 6; i++) {
@@ -115,7 +113,6 @@ export function buildRoom() {
     const handle = new THREE.Mesh(new RoundedBoxGeometry(10, 1, 1.4, 2, 0.4), steel);
     handle.position.set(door.position.x, -12, 39.6); scene.add(handle);
   }
-  // جدار البلاط
   const tiles = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#c2c3bd'; c.fillRect(0, 0, w, h);
     const n = 4, s = w / n;
@@ -127,7 +124,6 @@ export function buildRoom() {
   }, true, [12, 8]);
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), new THREE.MeshPhysicalMaterial({ map: tiles, bumpMap: tiles, bumpScale: 0.6, roughness: 0.25, clearcoat: 0.6 }));
   wall.position.set(0, 60, -41); wall.receiveShadow = true; scene.add(wall);
-  // رفّ وزجاجات
   const wood = canvasTex(512, 64, (c, w, h) => { c.fillStyle = '#8a6440'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.globalAlpha = R(.05, .2); c.strokeStyle = rnd() > .5 ? '#5e4129' : '#a37d55'; c.beginPath(); const y = R(0, h); c.moveTo(0, y); c.bezierCurveTo(w / 3, y + R(-6, 6), 2 * w / 3, y + R(-6, 6), w, y + R(-4, 4)); c.stroke(); } });
   const shelf = new THREE.Mesh(new RoundedBoxGeometry(120, 2, 14, 2, 0.5), new THREE.MeshStandardMaterial({ map: wood, roughness: 0.55 }));
   shelf.position.set(-10, 42, -33); shadowAll(shelf); scene.add(shelf);
@@ -205,9 +201,10 @@ export function makeMagnifier() {
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 6.5, 24), new THREE.MeshPhysicalMaterial({ color: 0x5b2e14, roughness: 0.35, clearcoat: 0.8 })); handle.position.y = -6.4; mag.add(handle);
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.42, 1.2, 20), steel); neck.position.y = -3.4; mag.add(neck);
   const lensRT = new THREE.WebGLRenderTarget(512, 512, { samples: 4 }); lensRT.texture.colorSpace = THREE.SRGBColorSpace;
-  const lens = new THREE.Mesh(new THREE.CircleGeometry(2.85, 64), new THREE.MeshBasicMaterial({ map: lensRT.texture, transparent: true, opacity: 0 }));
-  lens.position.z = 0.02; mag.add(lens);
-  const lensGlass = new THREE.Mesh(new THREE.SphereGeometry(6, 48, 16, 0, Math.PI * 2, 0, 0.5), glassMaterial(0x000000, 0.02)); lensGlass.rotation.x = Math.PI / 2; lensGlass.position.z = -5.25; lensGlass.scale.set(1, 1, 1); mag.add(lensGlass);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(2.85, 64), new THREE.MeshBasicMaterial({ map: lensRT.texture, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+  lens.position.z = 0.02; lens.renderOrder = 10; mag.add(lens);
+  const lensGlass = new THREE.Mesh(new THREE.SphereGeometry(6, 48, 16, 0, Math.PI * 2, 0, 0.5), glassMaterial(0x000000, 0.02));
+  lensGlass.rotation.x = Math.PI / 2; lensGlass.position.z = -5.25; lensGlass.renderOrder = 11; mag.add(lensGlass);
   shadowAll(mag); lens.castShadow = false; scene.add(mag);
   return { group: mag, lens, rt: lensRT, cam: new THREE.PerspectiveCamera(22, 1, 0.1, 50) };
 }

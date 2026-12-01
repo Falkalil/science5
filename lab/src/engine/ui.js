@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { renderer, scene, camera, controls, initRenderer, buildRoom, quality, applyQuality, V3, R, blobs, placeBlob } from './core.js';
 export * from './core.js';
+export * from './props.js';
+export * from './bio.js';
 export { THREE };
 
 export const $ = (s) => document.querySelector(s);
@@ -219,10 +221,26 @@ function updateHint() {
 
 // ---------- الواجهة ----------
 function fillIntro(c) {
-  document.title = `المعمل الافتراضي — ${c.short} | العلوم ٦`;
-  $('#topT').textContent = 'المعمل الافتراضي — ' + c.short; $('#topS').textContent = `العلوم · الصف السادس · ص ${AR(c.page)}`;
-  $('#iTitle').textContent = c.title; $('#iSub').textContent = `العلوم · الصف السادس · الفصل الدراسي الأول · ص ${AR(c.page)}`;
-  $('#iMats').innerHTML = c.materials.map((m) => `<span>${m}</span>`).join('');
+  const G = c.grade || 'السادس';
+  document.title = `المعمل الافتراضي — ${c.short} | العلوم — الصف ${G}`;
+  $('#topT').textContent = 'المعمل الافتراضي — ' + c.short; $('#topS').textContent = `العلوم · الصف ${G} · ص ${AR(c.page)}`;
+  $('#iTitle').textContent = c.title; $('#iSub').textContent = `العلوم · الصف ${G} · الفصل الدراسي الأول · ص ${AR(c.page)}`;
+  // بطاقات الأدوات: نصّ، أو { t, crop: [x, y, w, h] } قصٌّ من صفحة الكتاب (إحداثيات نسبية 0..1)
+  const BOOK = window.__BOOK, CR = window.__CROPS || {};
+  const mats = c.materials.map((m) => typeof m === 'string' ? { t: m } : { ...m });
+  if (BOOK && CR.items && CR.items.length === mats.length) mats.forEach((m, i) => { if (!m.crop) m.crop = CR.items[i]; });
+  c.materials = mats;
+  const grp = BOOK && CR.group && !mats.some((m) => m.crop) ? `<canvas id="grpCv" class="grp" width="560" height="300"></canvas>` : '';
+  $('#iMats').innerHTML = grp + c.materials.map((m, i) => { const o = m; return o.crop && BOOK ? `<span class="card-m"><canvas data-i="${i}" width="160" height="120"></canvas><b>${o.t}</b></span>` : `<span>${o.t}</span>`; }).join('');
+  if (BOOK) {
+    const img = new Image(); img.onload = () => document.querySelectorAll('#iMats canvas').forEach((cv) => {
+      const [x, y, w, h] = cv.id === 'grpCv' ? CR.group : c.materials[+cv.dataset.i].crop; const g = cv.getContext('2d'); const sw = w * img.width, sh = h * img.height;
+      const k = Math.min(cv.width / sw, cv.height / sh); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(img, x * img.width, y * img.height, sw, sh, (cv.width - sw * k) / 2, (cv.height - sh * k) / 2, sw * k, sh * k);
+    }); img.src = BOOK;
+    $('#iBook').style.display = ''; $('#iBook').onclick = () => { $('#bookImg').src = BOOK; $('#book').classList.add('on'); };
+    $('#bookX').onclick = () => $('#book').classList.remove('on');
+  }
   $('#iHq').textContent = c.hyp.lead; $('#iHb').innerHTML = c.hyp.opts.map((o) => `<button data-h="${o.k}">${o.t}</button>`).join('');
   $('#iSafe').textContent = '⚠️ ' + c.safety;
 }
