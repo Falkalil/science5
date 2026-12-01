@@ -67,3 +67,10 @@ startLab({
 - الاختبار: `?fast` في الرابط يسرّع الزمن للاختبار الآلي.
 - الحقوق: «تصميم: أ. فهد الشيخي».
 - النشر: `science5/lab/grade6/<name>.html` ونسخة للتنزيل في `download/lab6-<name>.html`.
+
+## تحديث: الصفوف ١–٦ مكتملة (الفصل الأول)
+- الصف الأول (١١) `lab/grade1/` — المصادر `lab/src/exp/g1/`
+- الصف الثاني (١٢) `lab/grade2/` — المصادر `lab/src/exp/g2/`
+- الصف الثالث (١٢) `lab/grade3/` — المصادر `lab/src/exp/g3/`
+- أدوات الصفوف الأولية المشتركة في `lab/src/engine/kids.js` (choose, picCard, makePlant, makeRock, makeFish, makeBowl).
+- البناء: `python3 build_grade.py <g> src/exp/g<g>n dist/g<g>` ثم `python3 make_hub.py <g> src/exp/g<g>n dist/g<g>`.
