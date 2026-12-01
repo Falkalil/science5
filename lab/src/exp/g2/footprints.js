@@ -1,0 +1,30 @@
+// ===== أينَ تعيشُ الحيوانات؟ (آثارُ الأقدام) — العلوم · الصف الثاني · ص ٧٧ =====
+import { startLab, THREE, V3, R, scene, objs, carry, moveTo, tween, wait, camTo, sfx, addNote, blob, canvasTex, noise, makeSheet, makePencil, makeMagnifier, lenses, lensPose, emoji } from '../../engine/ui.js';
+let shore, mag, L, sheet, pen, bird;
+function prints(c, w, h) { c.strokeStyle = 'rgba(70,50,30,.55)'; c.lineCap = 'round'; for (let i = 0; i < 9; i++) { const X = w * 0.12 + i * w * 0.095, Y = h * 0.5 + (i % 2 ? 50 : -50), a = -0.1; c.save(); c.translate(X, Y); c.rotate(Math.PI / 2 + a); c.lineWidth = 9; [-0.5, 0, 0.5].forEach((t) => { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(t) * 52, -Math.cos(t) * 52); c.stroke(); }); c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 16); c.stroke(); c.restore(); } }
+startLab({
+  short: 'آثار الأقدام', title: 'أينَ تعيشُ الحيوانات؟', page: 77, grade: 'الثاني',
+  materials: ['ورق', 'أقلامُ تلوين'], safety: 'أتعاونُ مع زملائي وأحترمُ أفكارَهم.',
+  hyp: { lead: 'أستنتجُ المكانَ الذي يعيشُ فيه الحيوانُ من آثارِ قدميه.', q: 'أتوقّعُ أنّ هذه الآثارَ لحيوانٍ يعيشُ …', opts: [{ k: 'shore', t: 'على الشاطئِ قربَ الماء' }, { k: 'tree', t: 'فوقَ الأشجار' }, { k: 'ice', t: 'في القطبِ المتجمّد' }], good: 'shore' },
+  overview: [[0, 26, 30], [0, 0, 0]],
+  build() { const tex = canvasTex(1024, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#8b7355'); g.addColorStop(1, '#a89070'); c.fillStyle = g; c.fillRect(0, 0, w, h); noise(c, w, h, 30000, '#5a4630', 0.05, 0.25, 1, 2); noise(c, w, h, 12000, '#e8dcc0', 0.05, 0.2, 1, 2); c.fillStyle = 'rgba(120,170,190,.35)'; c.fillRect(0, 0, w, h * 0.12); prints(c, w, h); });
+    const geo = new THREE.PlaneGeometry(40, 20, 160, 80); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 0.4) * 0.08); geo.computeVertexNormals();
+    shore = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.5 })); shore.rotation.x = -Math.PI / 2; shore.position.set(0, 0.05, -2); shore.receiveShadow = true; scene.add(shore);
+    mag = makeMagnifier(); mag.group.position.set(16, 0.75, 14); mag.group.rotation.set(-Math.PI / 2, 0, -0.6); L = { m: mag, target: V3(-4, 0, -2), dist: 6, fov: 30, k: 0 }; lenses.push(L);
+    sheet = makeSheet(18, 12, null); sheet.rotation.x = -Math.PI / 2; sheet.position.set(-12, 0.06, 15); scene.add(sheet); pen = makePencil(0x2e7d32, 12); pen.position.set(2, 0.5, 15); pen.rotation.set(0, 0.4, Math.PI / 2); scene.add(pen); },
+  steps: [
+    { title: 'ألاحظُ آثارَ القدمين', hint: 'العدسة المكبّرة', target: () => mag.group, cam: [[0, 18, 18], [0, 0, -2]], text: 'ألاحظ: أنظرُ إلى آثارِ القدمين. أيُّ الحيواناتِ له هذه الآثار؟',
+      async run() { const ps = lensPose(L.target, [0, 18, 18], 0.4); await carry(mag.group, ps.p, ps.r, { h: 2, ms: 800 }); await tween(500, (t) => L.k = t); await wait(2000); await tween(400, (t) => L.k = 1 - t); await carry(mag.group, [16, 0.75, 14], [-Math.PI / 2, 0, -0.6], { h: 2, ms: 600 }); addNote('الآثار', 'ثلاثة أصابع أمامية رفيعة، في رمل رطب قرب الماء'); },
+      q: [{ p: 'أيُّ الحيواناتِ له هذه الآثار؟', o: ['طائرٌ من طيورِ الشاطئ', 'جمل', 'قطّ'], a: 0, ex: 'طائرٌ من طيورِ الشاطئ؛ فآثارُه تُظهرُ ثلاثةَ أصابعَ أماميّةٍ رفيعة.' }] },
+    { title: 'أستنتج', hint: 'الآثار', target: () => shore, cam: [[0, 14, 16], [0, 0, -4]], text: 'أستنتج: ما أهمّيّةُ شكلِ القدمينِ لهذا الحيوان؟',
+      async run() { bird = new THREE.Group(); const bm = new THREE.MeshStandardMaterial({ color: 0xb8a58a, roughness: 0.7 }); const bd = new THREE.Mesh(new THREE.SphereGeometry(1.2, 24, 16), bm); bd.scale.set(1.5, 1, 1); bd.position.y = 3.2; bird.add(bd); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.6, 16, 12), bm); hd.position.set(1.7, 4, 0); bird.add(hd);
+        const bk = new THREE.Mesh(new THREE.ConeGeometry(0.12, 1.6, 8), new THREE.MeshStandardMaterial({ color: 0x222 })); bk.rotation.z = -Math.PI / 2; bk.position.set(2.9, 4, 0); bird.add(bk); [-0.4, 0.4].forEach((z) => { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xd88a30 })); lg.position.set(0, 1.2, z); bird.add(lg); });
+        const ey = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshStandardMaterial({ color: 0 })); ey.position.set(2.15, 4.2, 0.45); bird.add(ey); bird.position.set(-22, 0, -2); scene.add(bird); blob(bird, 2, 0.4);
+        await tween(4000, (t) => { bird.position.x = -22 + t * 26; bird.position.y = Math.abs(Math.sin(t * 40)) * 0.25; }, (t) => t); },
+      q: [{ p: 'ما أهمّيّةُ شكلِ القدمين؟', o: ['تساعدُ الطائرَ على المشيِ فوقَ الطينِ والرملِ الرطبِ دونَ أن يغوص', 'تساعدُه على تسلّقِ الأشجار', 'تساعدُه على الحفرِ تحتَ الأرض'], a: 0, ex: 'تساعدُ الطائرَ على المشيِ فوقَ الطينِ والرملِ الرطبِ قربَ الماءِ دونَ أن يغوص.' }] },
+    { title: 'أرسمُ الحيوانَ في مكانِه', hint: 'القلم', target: () => pen, cam: [[-10, 20, 26], [-12, 0, 15]], text: 'أرسمُ صورةً للحيوانِ في المكانِ الذي يعيشُ فيه.',
+      async run() { await carry(pen, [-12, 2.2, 15], [0, 0.4, 0.7], { h: 2, ms: 500 }); sfx('foil', 2); await tween(2200, (k) => { pen.position.x = -18 + k * 12; pen.position.z = 13 + Math.sin(k * 30) * 2; sheet.userData.redraw((x, w, h) => { x.save(); x.beginPath(); x.rect(0, 0, w * k, h); x.clip(); x.fillStyle = '#9fd3f0'; x.fillRect(0, 0, w, h * 0.45); x.fillStyle = '#4fa3d9'; x.fillRect(0, h * 0.35, w, h * 0.15); x.fillStyle = '#e8d6a8'; x.fillRect(0, h * 0.5, w, h * 0.5); emoji(x, '🐦', w * 0.55, h * 0.6, h * 0.3); x.restore(); }); }, (t) => t); await carry(pen, [2, 0.5, 15], [0, 0.4, Math.PI / 2], { h: 2, ms: 500 }); } }
+  ],
+  concl: '<p><b>أستنتج:</b> شكلُ جسمِ الحيوانِ وأقدامِه يناسبُ المكانَ الذي يعيشُ فيه؛ فطائرُ الشاطئِ له أصابعُ رفيعةٌ منتشرةٌ تساعدُه على المشيِ فوقَ الرملِ الرطبِ والطينِ دونَ أن يغوص.</p>',
+  more: 'أتواصل: ما الحيواناتُ الأخرى التي يمكنُ أن تعيشَ بالقربِ من هذا الحيوان؟ ما الذي تحتاجُ إليه لكي تعيش؟ وكيف تحصلُ على الماءِ والغذاء؟ أرسمُ لوحةً توضّحُ هذه الأفكار.'
+});
