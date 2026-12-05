@@ -30,6 +30,7 @@
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (standalone) { box.querySelector('.t').textContent = '✅ المعمل مثبّت — نزّل التجارب لتعمل دون إنترنت'; }
   else if (isIOS) { box.querySelector('.ios').style.display = 'block'; }
+  if (/android/i.test(navigator.userAgent) && !standalone) { var ap = document.createElement('a'); ap.href = 'https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk'; ap.textContent = '🤖 أو حمّل تطبيق أندرويد (APK)'; ap.style.cssText = 'flex:1 1 100%;text-align:center;color:#7ff0dc;font-weight:800;font-size:14px'; box.appendChild(ap); }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; inst.hidden = false; });
   inst.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; inst.hidden = true; }); };
   window.addEventListener('appinstalled', function () { inst.hidden = true; });

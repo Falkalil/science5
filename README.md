@@ -34,6 +34,10 @@
 - **تطبيق أندرويد:** [science1.apk](https://github.com/Falkalil/science5/raw/downloads/science1.apk)
 - **نسخة دون إنترنت (ملف HTML واحد مضغوط):** [science1-offline.zip](https://github.com/Falkalil/science5/raw/downloads/science1-offline.zip)
 
+## المعمل الافتراضي للعلوم (الصفوف ١–٦)
+- **رابط المعمل (قابل للتثبيت ويعمل دون إنترنت):** https://falkalil.github.io/science5/lab/
+- **تطبيق أندرويد:** [sciencelab.apk](https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk)
+
 ## كتب الجزء الثاني
 
 انتقلت إلى المستودع [Falkalil/science-s2](https://github.com/Falkalil/science-s2).
