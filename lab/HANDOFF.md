@@ -74,3 +74,9 @@ startLab({
 - الصف الثالث (١٢) `lab/grade3/` — المصادر `lab/src/exp/g3/`
 - أدوات الصفوف الأولية المشتركة في `lab/src/engine/kids.js` (choose, picCard, makePlant, makeRock, makeFish, makeBowl).
 - البناء: `python3 build_grade.py <g> src/exp/g<g>n dist/g<g>` ثم `python3 make_hub.py <g> src/exp/g<g>n dist/g<g>`.
+
+## التثبيت والعمل دون إنترنت (PWA)
+- `lab/manifest.webmanifest` + `lab/sw.js` (ذاكرة `sci-lab-v1`) + `lab/pwa.js` + الأيقونات + `lab/offline.json`.
+- الواجهات تُحفظ عند أول زيارة، وكل تجربة تُحفظ عند فتحها؛ وفي الصفحة الرئيسية وصفحة كل صف أزرار «تنزيل … للعمل دون إنترنت».
+- **بعد أي بناء جديد لتجربة أو فهرس** شغّل: `python3 lab/src/pwa_inject.py` (يعيد حقن الروابط ويحدّث offline.json والأيقونات).
+- عند تغيير ملفات CORE في sw.js ارفع رقم النسخة `sci-lab-vN` في sw.js و pwa.js معًا.
