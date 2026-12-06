@@ -17,7 +17,7 @@ const CSS = `
 .vl table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;background:#fff}
 .vl th,.vl td{border:1px solid #d9e4f0;padding:6px;text-align:center}.vl th{background:#eaf3ff;color:#1a4a9a}
 .vl .sw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.vl .sw label{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #cfdcec;border-radius:14px;padding:10px;font-weight:800;cursor:pointer;user-select:none}
+.vl .sw label{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #cfdcec;border-radius:14px;padding:10px;font-weight:800;cursor:pointer;-webkit-user-select:none;user-select:none}
 .vl .sw label.on{border-color:#2f8f6a;background:#eefaf3}
 .vl .sw input{width:20px;height:20px;accent-color:#2f8f6a}
 .vl .pred{background:#fff8e6;border:1px dashed #e0a830;border-radius:14px;padding:10px;margin:8px 0}

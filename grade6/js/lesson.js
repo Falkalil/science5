@@ -50,7 +50,7 @@ const CSS = `
 #lesson .exit .tally button{flex:1;border:0;border-radius:10px;padding:8px;font:inherit;font-weight:800;background:#f3ead6}
 #lesson .badge{text-align:center;padding:14px;background:linear-gradient(135deg,#fff3c4,#ffe08a);border-radius:18px;border:2px solid #e8b830;margin:10px 0}
 #lesson .badge .m{font-size:64px;line-height:1}
-#lesson{position:fixed;inset:0;z-index:90;display:none;background:rgba(20,12,6,.55);backdrop-filter:blur(3px)}
+#lesson{position:fixed;inset:0;z-index:90;display:none;background:rgba(20,12,6,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #lesson.open{display:flex;justify-content:center;align-items:stretch}
 #lesson .lw{background:#fffaf0;width:min(1060px,100%);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.5);padding-top:env(safe-area-inset-top,0px);animation:lin .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes lin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
