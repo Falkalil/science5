@@ -258,7 +258,7 @@ export function initLessons(LESSONS, ctx) {
     return { v, adj: r.g === 'm' && isF ? .72 : r.g === 'f' && !isF ? 1.25 : 1 };
   }
   let Q = [], qi = 0, playing = false, curEl = null, scriptFn = null, scriptLabel = '';
-  const splitText = t => { const out = []; String(t).replace(/<[^>]+>/g, '').replace(/[•←→]/g, '، ').split(/(?<=[.؟!؛:])\s+/).forEach(x => { x = x.trim(); if (!x) return; while (x.length > 190) { let k = x.lastIndexOf('،', 190); if (k < 60) k = x.indexOf(' ', 150); if (k < 0) break; out.push(x.slice(0, k + 1)); x = x.slice(k + 1).trim(); } out.push(x); }); return out; };
+  const splitText = t => { const out = []; String(t).replace(/<[^>]+>/g, '').replace(/[•←→]/g, '، ').replace(/([.؟!؛:])\s+/g, '$1\n').split('\n').forEach(x => { x = x.trim(); if (!x) return; while (x.length > 190) { let k = x.lastIndexOf('،', 190); if (k < 60) k = x.indexOf(' ', 150); if (k < 0) break; out.push(x.slice(0, k + 1)); x = x.slice(k + 1).trim(); } out.push(x); }); return out; };
   function markEl(el) { if (curEl) curEl.classList.remove('reading'); curEl = el || null; if (curEl) { curEl.classList.add('reading'); try { curEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} } }
   function speakNext() {
     if (!playing) return; if (qi >= Q.length) return stopNar(true);
