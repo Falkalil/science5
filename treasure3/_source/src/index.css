@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Tajawal', system-ui, sans-serif;
+  --color-sea: #0b6e99;
+  --color-sand: #f6d68f;
+  --color-gold: #ffc107;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font-sans); background: #0b6e99; color: #2b2116; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+button { cursor: pointer; font: inherit; touch-action: manipulation; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #ffca28; outline-offset: 2px; }
+
+.ocean {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.18) 0 2px, transparent 3px) 0 0/60px 60px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.12) 0 2px, transparent 3px) 0 0/90px 90px,
+    linear-gradient(180deg, #4fc3f7 0%, #0b8fc4 35%, #0b6e99 70%, #075173 100%);
+}
+.wave { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: repeating-radial-gradient(ellipse at 50% 120%, transparent 0 22px, rgba(255,255,255,.5) 23px 25px, transparent 26px 48px);
+  background-size: 140px 60px; animation: drift 14s linear infinite; }
+@keyframes drift { to { background-position: 140px 0; } }
+
+.island-blob { background: radial-gradient(ellipse at 50% 40%, #8bd36b 0 45%, #5aa83c 46% 58%, #f6d68f 59% 72%, #e9bd62 73% 78%, rgba(255,255,255,.55) 79% 82%, transparent 83%); }
+.locked { filter: grayscale(.85) brightness(.85); }
+
+.bob { animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.shake { animation: shake .45s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.spin-slow { animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.glow { animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(255, 213, 79, .35), 0 0 28px 6px rgba(255, 213, 79, .6); } }
+.chest-open { animation: chest 1s ease both; }
+@keyframes chest { 0% { transform: scale(.6) rotate(-8deg); } 60% { transform: scale(1.25) rotate(4deg); } 100% { transform: scale(1); } }
+.fade-in { animation: fadein .35s ease both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(10px); } }
+
+.theme-forest { background: linear-gradient(180deg, #b9f0c4, #5cb85c 60%, #2e7d32); }
+.theme-jungle { background: linear-gradient(180deg, #ffe7a3, #9ccc65 55%, #558b2f); }
+.theme-volcano { background: linear-gradient(180deg, #ffccbc, #a1887f 55%, #5d4037); }
+.theme-sky { background: linear-gradient(180deg, #e1f5fe, #81d4fa 50%, #3f7fb5); }
+.theme-lab { background: linear-gradient(180deg, #f3e5f5, #ce93d8 55%, #6a1b9a); }
+.theme-energy { background: linear-gradient(180deg, #fff9c4, #ffb74d 55%, #e65100); }
+.theme-final { background: radial-gradient(circle at 50% 30%, #fff59d, #ffb300 40%, #6d4c41 100%); }
+
+.card { background: #fffaf0; border-radius: 1.5rem; box-shadow: 0 8px 0 rgba(0,0,0,.15), 0 12px 30px rgba(0,0,0,.18); }
+.btn3d { box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .08s, box-shadow .08s; }
+.btn3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+.trail { stroke-dasharray: 2 14; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
