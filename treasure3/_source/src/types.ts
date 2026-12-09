@@ -24,4 +24,4 @@ export interface Progress {
   correct: number; wrong: number; titles: number[]; last: number;
 }
 export interface Student { id: string; name: string; avatar: string; created: number; demo?: boolean; progress: Progress }
-export interface Settings { sound: boolean; pin: string }
+export interface Settings { sound: boolean; pin: string; mode3d: boolean }

@@ -29,8 +29,8 @@ export function Btn({ children, onClick, color = 'bg-amber-400 text-amber-950', 
     className={`btn3d rounded-2xl px-5 py-3 font-extrabold text-lg disabled:opacity-50 ${color} ${className}`}>{children}</button>;
 }
 
-export function TopBar({ st, onBack, backLabel = 'رجوع', sound, onSound, title, sem }:
-  { st?: Student; onBack?: () => void; backLabel?: string; sound: boolean; onSound: () => void; title?: string; sem?: number }) {
+export function TopBar({ st, onBack, backLabel = 'رجوع', sound, onSound, title, sem, mode3d, onMode }:
+  { st?: Student; onBack?: () => void; backLabel?: string; sound: boolean; onSound: () => void; title?: string; sem?: number; mode3d?: boolean; onMode?: () => void }) {
   const p = st?.progress;
   return (
     <header className="sticky top-0 z-30 bg-sky-950/80 backdrop-blur text-white px-3 py-2 flex items-center gap-2 shadow-lg">
@@ -54,6 +54,7 @@ export function TopBar({ st, onBack, backLabel = 'رجوع', sound, onSound, tit
           <span className="rounded-xl bg-white/15 px-2 py-1" title="المفاتيح الذهبية">🗝️ {AR(p.keys.length)}</span>
         </div>
       )}
+      {onMode && <button onClick={onMode} className="rounded-xl bg-white/15 h-10 px-2 text-sm font-bold" aria-label={mode3d ? 'التبديل إلى وضع الأسئلة فقط' : 'التبديل إلى المغامرة ثلاثية الأبعاد'} title={mode3d ? 'مغامرة ثلاثية الأبعاد (اضغط لوضع الأسئلة فقط)' : 'وضع الأسئلة فقط (اضغط للمغامرة ثلاثية الأبعاد)'}>{mode3d ? '🎮 3D' : '📝'}</button>}
       <button onClick={onSound} className="rounded-xl bg-white/15 w-10 h-10 text-lg" aria-label={sound ? 'إيقاف الصوت' : 'تشغيل الصوت'}>{sound ? '🔊' : '🔇'}</button>
     </header>
   );

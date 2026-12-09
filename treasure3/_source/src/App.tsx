@@ -6,6 +6,8 @@ import { confetti, setSound, sfx } from './fx';
 import { AR, Btn, Stars, TopBar } from './ui';
 import { AvatarPick, Certificate, FinalIsland, IslandView, SemesterPick, Welcome, WorldMap } from './Screens';
 import { Play } from './Play';
+import { RunnerStage } from './Runner';
+import { webglOK } from './runner3d';
 import { Teacher } from './Teacher';
 
 type Screen =
@@ -36,6 +38,8 @@ export default function App() {
   const saveSt = (s: Student) => update(students.map(x => (x.id === s.id ? s : x)));
   const choose = (id: string) => { setCurId(id); saveCurrent(id); const s = students.find(x => x.id === id); setScreen(s?.avatar ? { s: 'semester' } : { s: 'avatar' }); };
   const toggleSound = () => setSettings(s => ({ ...s, sound: !s.sound }));
+  const can3d = webglOK();
+  const toggleMode = () => setSettings(s => ({ ...s, mode3d: !s.mode3d }));
 
   if (err) return <div className="min-h-full ocean grid place-items-center p-6 text-center text-white text-xl font-bold">⚠️ {err}<br />أعدْ تحميلَ الصفحة.</div>;
   if (!bank) return <div className="min-h-full ocean grid place-items-center text-white"><div className="text-center"><div className="text-7xl spin-slow">🧭</div><p className="text-2xl font-extrabold mt-3">نجهّزُ السفينة…</p></div></div>;
@@ -62,7 +66,8 @@ export default function App() {
   if (screen.s === 'play') {
     const isl = bank.islands.find(i => i.id === screen.island);
     const stg = bank.stages.find(s => s.id === screen.stage)!;
-    return <Play bank={bank} questions={screen.qs} title={isl ? `${isl.emoji} ${isl.name} • ${stg.emoji} ${stg.name}` : `💎 التحدّي النهائي – الفصل ${semOfIsland(screen.island) === 1 ? 'الأول' : 'الثاني'}`}
+    const P = settings.mode3d && can3d ? RunnerStage : Play;
+    return <P key={screen.qs.map(q => q.id).join()} bank={bank} questions={screen.qs} theme={isl?.theme ?? 'final'} avatar={st.avatar} title={isl ? `${isl.emoji} ${isl.name} • ${stg.emoji} ${stg.name}` : `💎 التحدّي النهائي – الفصل ${semOfIsland(screen.island) === 1 ? 'الأول' : 'الثاني'}`}
       onQuit={() => { if (confirm('هل تريدُ الخروجَ من المرحلة؟ لن تُحفظَ نتيجتُها.')) setScreen(isl ? { s: 'island', id: screen.island } : { s: 'map' }); }}
       onFinish={r => {
         const copy: Student = structuredClone(st);
@@ -76,7 +81,7 @@ export default function App() {
   const back = screen.s === 'semester' ? () => setScreen({ s: 'welcome' }) : screen.s === 'map' ? () => setScreen({ s: 'semester' }) : () => setScreen({ s: 'map' });
   return (
     <div className="min-h-full flex flex-col">
-      <TopBar st={st} sem={screen.s === 'semester' ? undefined : sem} sound={settings.sound} onSound={toggleSound} onBack={back}
+      <TopBar st={st} sem={screen.s === 'semester' ? undefined : sem} sound={settings.sound} onSound={toggleSound} mode3d={settings.mode3d} onMode={can3d ? toggleMode : undefined} onBack={back}
         backLabel={screen.s === 'semester' ? 'تغيير المستكشف' : screen.s === 'map' ? 'الفصل الدراسي' : 'الخريطة'} />
       <div className="flex-1">
         {screen.s === 'semester' && <SemesterPick bank={bank} st={st} onPick={pickSem} />}

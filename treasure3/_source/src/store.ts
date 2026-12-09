@@ -11,7 +11,7 @@ export const loadStudents = (): Student[] => read<Student[]>(K.students, []);
 export const saveStudents = (s: Student[]) => write(K.students, s);
 export const loadCurrent = () => read<string | null>(K.current, null);
 export const saveCurrent = (id: string | null) => write(K.current, id);
-export const loadSettings = (): Settings => ({ sound: true, pin: '1234', ...read<Partial<Settings>>(K.settings, {}) });
+export const loadSettings = (): Settings => ({ sound: true, pin: '1234', mode3d: true, ...read<Partial<Settings>>(K.settings, {}) });
 export const saveSettings = (s: Settings) => write(K.settings, s);
 
 export const totalPoints = (p: Progress) => Object.values(p.stages).reduce((a, s) => a + s.points, 0);

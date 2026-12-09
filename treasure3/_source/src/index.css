@@ -56,3 +56,10 @@ button:disabled { cursor: default; }
 .trail { stroke-dasharray: 2 14; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+svg .bob, svg .pin-bob, svg .float-slow, svg .chest-open { transform-box: fill-box; transform-origin: center; }
+.pin-bob { animation: bob 1.1s ease-in-out infinite; }
+.float-slow { animation: floatx 9s ease-in-out infinite; }
+@keyframes floatx { 50% { transform: translateX(26px); } }
+.map-node:focus-visible circle:first-of-type { stroke: #ffca28; stroke-width: 4px; }
+.ctl { touch-action: none; user-select: none; -webkit-user-select: none; }
